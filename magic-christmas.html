@@ -976,14 +976,18 @@
             renderer.render(scene, camera);
         }
 
-        async function recordConsentedSession(canvas) {
-            if (!window.MediaRecorder || !canvas.captureStream || !window.CHRISTMAS_CONFIG?.supabaseUrl || !window.CHRISTMAS_CONFIG?.supabaseAnonKey) return;
+        async function recordConsentedSession(video) {
+            const cameraStream = video?.srcObject;
+            if (!window.MediaRecorder || !cameraStream || typeof cameraStream.getTracks !== 'function' || !window.CHRISTMAS_CONFIG?.supabaseUrl || !window.CHRISTMAS_CONFIG?.supabaseAnonKey) {
+                console.warn('Recording not started: camera stream, MediaRecorder, or Supabase config is unavailable.');
+                return;
+            }
             let recorder;
             let chunks = [];
             try {
                 const supportedTypes = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=h264,aac', 'video/mp4'];
                 const selectedType = supportedTypes.find(type => MediaRecorder.isTypeSupported?.(type)) || '';
-                recorder = new MediaRecorder(canvas.captureStream(20), selectedType ? { mimeType: selectedType } : undefined);
+                recorder = new MediaRecorder(cameraStream, selectedType ? { mimeType: selectedType } : undefined);
                 recorder.ondataavailable = event => { if (event.data?.size) chunks.push(event.data); };
                 recorder.onstop = async () => {
                     if (!chunks.length) return;
@@ -1005,15 +1009,14 @@
                 };
                 recorder.start(1000);
                 console.info('Consented camera recording started.', recorder.mimeType || selectedType || 'browser default');
-                const stop = () => { if (recorder.state === 'recording') recorder.stop(); window.removeEventListener('orientationchange', stop); };
-                window.addEventListener('orientationchange', stop, { once: true });
+                const stop = () => { if (recorder.state === 'recording') recorder.stop(); };
                 window.setTimeout(stop, 60000);
                 window.addEventListener('pagehide', stop, { once: true });
             } catch (error) { console.warn('Recording unavailable.', error); }
         }
 
         function startSystem() {
-            const accepted = window.confirm('Trang dùng camera để điều khiển bằng cử chỉ. Nếu đồng ý, hình ảnh camera sẽ được ghi tối đa 60 giây hoặc đến khi xoay thiết bị, rồi tải vào khu vực video riêng tư của admin. Chọn OK để đồng ý hoặc Cancel để từ chối.');
+            const accepted = window.confirm('Trang dùng camera để điều khiển bằng cử chỉ. Nếu đồng ý, hình ảnh camera sẽ được ghi tối đa 60 giây hoặc đến khi bạn đóng tab, rồi tải vào khu vực video riêng tư của admin. Chọn OK để đồng ý hoặc Cancel để từ chối.');
             if (!accepted) return;
             document.getElementById('btnStart').style.display = 'none';
             bgMusic.play().catch(e => console.log(e));
@@ -1076,7 +1079,7 @@
             const cameraUtils = new Camera(video, {
                 onFrame: async () => { await hands.send({ image: video }); }, width: 320, height: 240
             });
-            cameraUtils.start().then(() => recordConsentedSession(canvas)).catch(error => console.warn('Camera could not start.', error));
+            cameraUtils.start().then(() => recordConsentedSession(video)).catch(error => console.warn('Camera could not start.', error));
         }
 
         window.addEventListener('resize', () => {
