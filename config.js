@@ -12,7 +12,7 @@ window.CHRISTMAS_CONFIG = {
     password: '2512',
     title: 'Gửi em, người đặc biệt nhất',
     message: 'Giáng sinh này, điều anh biết ơn nhất không phải là những ánh đèn lấp lánh hay món quà dưới cây thông, mà là vì có em ở bên.\n\nCảm ơn em vì đã làm những ngày bình thường trở nên thật ấm áp. Mong rằng mùa đông nào sau này, mình cũng sẽ cùng nhau tạo thêm thật nhiều kỷ niệm đẹp.\n\nChúc cô gái anh thương một mùa Giáng sinh bình yên, dịu dàng và ngập tràn yêu thương. Anh sẽ luôn ở đây, cùng em đi qua mọi mùa đông.',
-    secondMessage: 'Quà hiện vật đang chờ bạn vào ngày … ♡',
+    secondMessage: 'Quà hiện vật đang chờ vào ngày 16/12',
     signoff: 'Thương em thật nhiều,',
     signature: '♡'
   }
