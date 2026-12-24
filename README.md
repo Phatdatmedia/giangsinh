@@ -1,4 +1,4 @@
-# Little Winter Story — thiệp Giáng sinh
+# Little Winter Story — thiệp Giáng sinh an lành
 
 ## Trang thiệp và trang quản trị
 - Thiệp: `index.html`

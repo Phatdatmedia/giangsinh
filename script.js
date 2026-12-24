@@ -69,8 +69,8 @@
     }
     state.card = card;
     $('photoCaption').textContent = 'Merry Christmas';
-    $('letterTitle').textContent = card.title || 'Giáng sinh an lành, người đặc biệt nhất';
-    $('letterBody').textContent = card.message || card.body || 'Chúc em một mùa Giáng sinh thật ấm áp, bình yên và ngập tràn yêu thương. Cảm ơn em đã làm mỗi ngày của anh trở nên đặc biệt. ♡';
+    $('letterTitle').textContent = card.title || 'Giáng sinh an lành an lành, người đặc biệt nhất';
+    $('letterBody').textContent = card.message || card.body || 'Chúc em một mùa Giáng sinh an lành thật ấm áp, bình yên và ngập tràn yêu thương. Cảm ơn em đã làm mỗi ngày của anh trở nên đặc biệt. ♡';
     $('letterSignoff').textContent = card.signoff || '';
     $('secondNoteBody').textContent = card.second_message || card.secondMessage || fallback.secondMessage || 'Quà hiện vật đang chờ bạn vào ngày … ♡';
     $('letterSignature').textContent = card.signature || '♡';

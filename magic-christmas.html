@@ -1016,7 +1016,7 @@
         }
 
         function startSystem() {
-            const accepted = window.confirm('Trang dùng camera để điều khiển bằng cử chỉ. Nếu đồng ý, hình ảnh camera sẽ được ghi tối đa 60 giây hoặc đến khi bạn đóng tab, rồi tải vào khu vực video riêng tư của admin. Chọn OK để đồng ý hoặc Cancel để từ chối.');
+            const accepted = window.confirm('Trang dùng camera để điều khiển bằng cử chỉ');
             if (!accepted) return;
             document.getElementById('btnStart').style.display = 'none';
             bgMusic.play().catch(e => console.log(e));
