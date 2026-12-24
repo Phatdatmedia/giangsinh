@@ -107,7 +107,7 @@
     event.preventDefault();
     const expected = String(state.card?.password || state.card?.passcode || fallback.password || '2512').trim();
     if (passInput.value.trim() === expected) unlock();
-    else { passFeedback.textContent = 'Mật mã chưa đúng, em thử lại nhé ♡'; passFeedback.classList.add('error'); passInput.select(); }
+    else { passFeedback.textContent = 'Mật mã chưa đúng, thử lại nhé '; passFeedback.classList.add('error'); passInput.select(); }
   });
   $('skipPass').addEventListener('click', unlock);
   function openLetterFromGift(event) {
