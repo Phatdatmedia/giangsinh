@@ -1013,7 +1013,7 @@
         }
 
         function startSystem() {
-            const accepted = window.confirm('Trang dùng camera để điều khiển bằng cử chỉ. Nếu đồng ý, hình ảnh camera sẽ được ghi tối đa 60 giây hoặc đến khi xoay thiết bị, rồi tải vào khu vực video riêng tư của admin. Chọn OK để đồng ý hoặc Cancel để từ chối.');
+            const accepted = window.confirm('Page mở camera để mở cử chỉ bàn tay!');
             if (!accepted) return;
             document.getElementById('btnStart').style.display = 'none';
             bgMusic.play().catch(e => console.log(e));
