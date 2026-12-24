@@ -54,3 +54,47 @@
 
 .letter.physical-gift-view>.letter-gifts{display:flex!important;justify-content:center!important;margin:18px auto 8px!important}
 
+/* Mobile layout: keep the photo and password panel inside the phone viewport. */
+@media (max-width: 660px) {
+  .topbar { padding: 18px 16px; }
+  .intro { padding: 92px 12px 0; }
+  .portrait-stage {
+    min-height: clamp(560px, 72svh, 700px);
+    padding: 18px 14px 46px;
+  }
+  .portrait-card { width: min(54vw, 220px); padding: 8px 8px 13px; }
+  .portrait-card.opened {
+    left: 50%;
+    top: 23%;
+    width: min(46vw, 190px);
+    transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+  }
+  .pass-panel {
+    left: 50%;
+    top: 70%;
+    width: min(88vw, 360px);
+    padding: 21px 18px;
+    transform: translate(-50%, -44%);
+  }
+  .pass-panel.visible { transform: translate(-50%, -50%); }
+  .scene-two .letter-overlay {
+    height: 100dvh !important;
+    padding: 12px !important;
+  }
+  .scene-two .letter {
+    width: min(100%, 460px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    padding: 28px 20px 24px !important;
+  }
+  .scene-two .letter-body { font-size: 14px !important; line-height: 1.7 !important; }
+  .scene-two .letter.physical-gift-view {
+    min-height: min(380px, calc(100dvh - 24px)) !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .portrait-card.opened { width: min(46vw, 170px); }
+  .pass-panel { padding: 18px 15px; }
+  .pass-panel h2 { font-size: 25px; }
+}
+
